@@ -21,13 +21,13 @@ export default function Home() {
         </div>
 
         <GlitchText 
-          text="Creative Developer" 
+          text="Kishan S Shetty" 
           className="text-6xl md:text-9xl font-display font-bold uppercase tracking-tighter leading-none mb-4" 
         />
         
         <GlitchText 
-          text="& Digital Artist" 
-          className="text-6xl md:text-9xl font-display font-bold uppercase tracking-tighter leading-none text-transparent text-stroke hover:text-white transition-colors duration-300" 
+          text="Creative Developer" 
+          className="text-4xl md:text-7xl font-display font-bold uppercase tracking-tighter leading-none text-transparent text-stroke hover:text-white transition-colors duration-300" 
         />
 
         <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl font-mono leading-relaxed border-l-2 border-secondary pl-6">
