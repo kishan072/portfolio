@@ -65,6 +65,19 @@
   
   .neon-box {
     box-shadow: 0 0 15px hsl(var(--secondary) / 0.2), inset 0 0 15px hsl(var(--secondary) / 0.1);
+    @apply border border-secondary/20 backdrop-blur-md bg-secondary/5;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .glitch-hover {
+    @apply transition-all duration-300 hover:skew-x-2 hover:translate-x-1 active:skew-x-0 active:translate-x-0;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 8px hsl(var(--foreground) / 0.3);
   }
 
   .glitch-wrapper {
