@@ -36,16 +36,15 @@ export default function Home() {
         </p>
 
         <div className="mt-12 flex flex-wrap gap-6">
-          <Link href="/contact" className="group relative px-8 py-4 bg-primary text-primary-foreground font-bold uppercase tracking-wider overflow-hidden">
-            <span className="relative z-10 flex items-center gap-2">
-              Start Project <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <Link href="/contact" className="group relative px-10 py-5 bg-primary text-primary-foreground font-bold uppercase tracking-widest overflow-hidden rounded-full transition-all hover:shadow-[0_0_30px_rgba(255,0,127,0.5)]">
+            <span className="relative z-10 flex items-center gap-2 text-lg">
+              Start Project <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
             </span>
             <div className="absolute inset-0 bg-white mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity" />
-            <div className="absolute bottom-0 left-0 h-1 w-full bg-yellow-400 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
           </Link>
 
-          <Link href="/experience" className="group px-8 py-4 border border-white/20 text-white font-bold uppercase tracking-wider hover:bg-white/5 transition-colors flex items-center gap-2">
-            <Code className="w-5 h-5 text-secondary" />
+          <Link href="/experience" className="group px-10 py-5 border-2 border-white/20 text-white font-bold uppercase tracking-widest hover:bg-white/5 transition-all flex items-center gap-2 rounded-full hover:border-secondary">
+            <Code className="w-6 h-6 text-secondary" />
             View Works
           </Link>
         </div>

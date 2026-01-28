@@ -5,35 +5,35 @@
 @tailwind utilities;
 
 :root {
-  /* Rave Palette */
-  --background: 240 20% 4%;     /* #08080c - Very dark blue/black */
-  --foreground: 180 100% 97%;   /* #efffff - Icy white */
+  /* Enhanced Rave Palette */
+  --background: 260 40% 2%;     /* Deep Space Black */
+  --foreground: 180 100% 97%;   /* Icy white */
   
-  --primary: 315 100% 56%;      /* #ff1ead - Hot Pink */
+  --primary: 320 100% 50%;      /* #ff007f - Hot Pink */
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 190 100% 50%;    /* #00d5ff - Cyan */
+  --secondary: 190 100% 50%;    /* #00f2ff - Electric Blue */
   --secondary-foreground: 240 20% 4%;
   
-  --accent: 120 100% 58%;       /* #2aff2a - Neon Green */
+  --accent: 140 100% 50%;       /* #00ff55 - Neon Green */
   --accent-foreground: 240 20% 4%;
   
-  --muted: 240 10% 12%;
-  --muted-foreground: 240 5% 65%;
+  --muted: 260 20% 10%;
+  --muted-foreground: 260 10% 70%;
   
-  --card: 240 15% 8%;
+  --card: 260 40% 4%;
   --card-foreground: 180 100% 97%;
   
-  --border: 240 15% 20%;
-  --input: 240 15% 15%;
-  --ring: 315 100% 56%;
+  --border: 260 40% 10%;
+  --input: 260 40% 8%;
+  --ring: 320 100% 50%;
 
   /* Fonts */
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-sans: 'Inter', sans-serif;
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 @layer base {
