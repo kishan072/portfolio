@@ -9,6 +9,7 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Experience from "@/pages/Experience";
 import Skills from "@/pages/Skills";
+import Education from "@/pages/Education";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
 
@@ -41,6 +42,11 @@ function Router() {
         <Route path="/skills">
           <PageWrapper>
             <Skills />
+          </PageWrapper>
+        </Route>
+        <Route path="/education">
+          <PageWrapper>
+            <Education />
           </PageWrapper>
         </Route>
         <Route path="/contact">
