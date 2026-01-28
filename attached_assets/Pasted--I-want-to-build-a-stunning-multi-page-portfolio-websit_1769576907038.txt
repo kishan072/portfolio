@@ -1,0 +1,206 @@
+“I want to build a stunning multi-page portfolio website with pages including Home, About, Experience, Skills, Education, and Contact. I want to include all essential elements of a professional portfolio.
+
+My tech stack includes: React.js, Next.js, TypeScript, Three.js (for 3D), Barba.js (for smooth page transitions), and MySQL (for storing contact form data).
+
+The design should follow a unique Gen-Z, Rave-themed aesthetic with bold colors, neon gradients, 3D visuals, and engaging animations.
+
+Please provide a structured development plan detailing the project architecture, component structure, visual design approach, and integration of the listed technologies.”
+
+✅ **Structured Development Plan
+
+(Professional, Organized & Ready for Use)**
+
+1. Project Overview
+
+Create a high-performance, visually striking personal portfolio showcasing all professional information while using modern technologies and immersive design techniques (3D, animations, transitions).
+
+2. Tech Stack Breakdown
+Frontend
+
+React.js + Next.js → Routing, SSR/SSG, SEO optimization
+
+TypeScript → Strong typing & scalable component design
+
+Three.js → 3D models, interactive 3D hero sections
+
+Barba.js → Smooth page transitions, fade/slide/morph animations
+
+Framer Motion → Component-level animations (cards, text, elements)
+
+TailwindCSS / Custom SCSS → Styling with Rave/Gen-Z theme
+
+Backend
+
+Next.js API Routes → For backend logic (no separate server needed)
+
+MySQL Database → Store contact form submissions
+
+Prisma ORM → Modern MySQL integration with TypeScript
+
+3. Project Architecture
+root/
+│── public/              # static assets (images, 3D models)
+│── src/
+│   ├── pages/
+│   │   ├── index.tsx         # Home page
+│   │   ├── about.tsx
+│   │   ├── experience.tsx
+│   │   ├── skills.tsx
+│   │   ├── education.tsx
+│   │   ├── contact.tsx
+│   │   └── api/
+│   │       └── contact.ts    # backend API route
+│   ├── components/
+│   │   ├── Navbar.tsx
+│   │   ├── Footer.tsx
+│   │   ├── PageWrapper.tsx   # For Barba.js transitions
+│   │   ├── Hero3D.tsx        # 3D section
+│   │   ├── SkillCard.tsx
+│   │   ├── ExperienceTimeline.tsx
+│   │   ├── ContactForm.tsx
+│   │   └── UI/               # Buttons, Cards, Animations
+│   ├── styles/
+│   │   ├── global.css
+│   │   └── theme.css
+│   ├── lib/
+│   │   ├── prisma.ts         # Prisma config
+│   │   └── db.ts             # MySQL connection
+│   └── utils/
+│       └── animations.ts
+└── prisma/
+    └── schema.prisma         # MySQL schema
+
+4. Component Structure
+Global Components
+Component	Purpose
+Navbar	Rave-themed neon interactive menu
+Footer	Minimal, animated links
+PageWrapper	Handles Barba.js transitions
+Hero3D	3D interactive intro using Three.js
+AnimatedText	Neon-glow text animation
+Button	Rave-gradient button with hover effects
+5. Page-by-Page Plan
+Home Page
+
+3D hero section (neon shapes, floating elements)
+
+Animated name + tagline
+
+Scroll-triggered reveal animations
+
+Neon rave gradient background
+
+About Page
+
+Image + bio
+
+Animated stats (age, experience, roles)
+
+Neon blob shapes / shifting gradient background
+
+Experience Page
+
+Vertical or horizontal timeline
+
+Motion effects on scroll
+
+Icons glowing in Rave theme
+
+Skills Page
+
+Grid-based neon cards
+
+Hover animations
+
+3D skill spheres (optional)
+
+Education Page
+
+Academic timeline
+
+Animated certificates/logos
+
+Contact Page
+
+Rave-themed contact form
+
+Sends data → Next.js API → MySQL
+
+3D animated floating envelope
+
+6. Design System (Gen-Z + Rave Theme)
+Color Palette
+
+Neon Pink (#ff1ead)
+
+Electric Blue (#00d5ff)
+
+Cyber Green (#2aff2a)
+
+Deep Purple (#4e00ff)
+
+Visual Elements
+
+Glow effects
+
+Gradients
+
+Glass morphism
+
+Glitch text animations
+
+Cyberpunk laser lines
+
+Animation Style
+
+Smooth page transitions (Barba.js)
+
+Component micro-animations (Framer Motion)
+
+3D interactive effects (Three.js)
+
+7. Backend Integration (MySQL + Prisma)
+Contact Table Schema
+model Contact {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+Flow
+
+Form from /contact page
+
+Sends POST request → /api/contact
+
+API route validates + saves to MySQL using Prisma
+
+Optionally send email notification
+
+8. Deployment Plan
+
+Recommended Platforms:
+
+Vercel → Frontend + API routes
+
+PlanetScale / Aiven → MySQL database
+
+CI/CD Pipeline
+
+Auto-deploy on each git push
+
+Vercel preview URLs for testing
+
+9. Extra Enhancements
+
+Interactive cursor trail
+
+Mode switching (Rave / Minimal mode toggle)
+
+Custom 3D mascot or avatar
+
+Loading screen with rave-style animation
+
+Story-like navigation with Barba.js transitions
