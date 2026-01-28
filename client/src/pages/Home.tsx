@@ -31,8 +31,8 @@ export default function Home() {
         />
 
         <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl font-mono leading-relaxed border-l-2 border-secondary pl-6">
-          Building immersive digital experiences at the intersection of design and technology.
-          Specializing in 3D, interaction design, and high-performance web applications.
+          Computer Science and Engineering student specializing in AI and Machine Learning.
+          Passionate about building Flutter apps, IoT systems, and applying AIML concepts to real-world solutions.
         </p>
 
         <div className="mt-12 flex flex-wrap gap-6">

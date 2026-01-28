@@ -3,25 +3,25 @@ import { GlitchText } from "@/components/GlitchText";
 
 const experiences = [
   {
-    company: "Neon Tech Systems",
-    role: "Senior Frontend Engineer",
-    period: "2023 - Present",
-    description: "Architecting next-gen user interfaces using React and WebGL. Improved performance by 40% and implemented a new design system.",
-    tech: ["React", "Three.js", "TypeScript"]
+    company: "MIT Mysore",
+    role: "Aitronix Presentation",
+    period: "May 2025",
+    description: "Presented the project 'Heart Rate Monitoring System using Arduino & ESP-01' under the theme IoT and Smart Healthcare.",
+    tech: ["IoT", "Arduino", "Smart Healthcare"]
   },
   {
-    company: "CyberSpace Agency",
-    role: "Creative Developer",
-    period: "2021 - 2023",
-    description: "Built award-winning immersive websites for entertainment clients. Collaborated closely with designers to bring motion concepts to life.",
-    tech: ["GSAP", "WebGL", "Next.js"]
+    company: "RunShaw Technologies Pvt. Ltd.",
+    role: "Mobile App Development Intern",
+    period: "July - Aug 2025",
+    description: "Participated in an intensive internship program focusing on modern mobile application development practices.",
+    tech: ["Flutter", "Mobile Development", "App Architecture"]
   },
   {
-    company: "Freelance",
-    role: "Full Stack Developer",
-    period: "2019 - 2021",
-    description: "Delivered 20+ projects for startups and small businesses. Managed full lifecycle from concept to deployment.",
-    tech: ["Node.js", "React", "PostgreSQL"]
+    company: "Projects",
+    role: "Personal & Academic Projects",
+    period: "2025",
+    description: "Developed various projects including an IoT Heart Rate Monitor, a Flutter Expense Tracker, and a DBMS-based Rock Paper Scissors game.",
+    tech: ["Flutter", "SQL", "Arduino", "IoT"]
   }
 ];
 

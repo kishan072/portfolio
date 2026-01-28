@@ -5,14 +5,14 @@ import { Float, Text, OrbitControls } from "@react-three/drei";
 import { Suspense } from "react";
 
 const skills = [
-  { name: "React", color: "#61dafb" },
-  { name: "Three.js", color: "#ffffff" },
-  { name: "TypeScript", color: "#3178c6" },
-  { name: "Node.js", color: "#339933" },
-  { name: "WebGL", color: "#ff1ead" },
-  { name: "CSS3", color: "#264de4" },
-  { name: "PostgreSQL", color: "#336791" },
-  { name: "Next.js", color: "#ffffff" },
+  { name: "Python", color: "#3776ab" },
+  { name: "Java", color: "#f8981d" },
+  { name: "C", color: "#a8b9cc" },
+  { name: "Flutter", color: "#02569b" },
+  { name: "AI/ML", color: "#ff1ead" },
+  { name: "MySQL", color: "#00758f" },
+  { name: "MongoDB", color: "#47a248" },
+  { name: "Git", color: "#f05032" },
 ];
 
 function FloatingSkills() {

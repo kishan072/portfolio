@@ -54,15 +54,15 @@ export default function Contact() {
         <div className="space-y-4 font-mono text-sm border-t border-white/10 pt-8">
           <div className="flex items-center gap-4 text-white">
             <span className="text-secondary w-24">EMAIL:</span>
-            <a href="mailto:hello@cyberfolio.dev" className="hover:text-primary transition-colors">hello@cyberfolio.dev</a>
+            <a href="mailto:kishansshetty72@gmail.com" className="hover:text-primary transition-colors">kishansshetty72@gmail.com</a>
           </div>
           <div className="flex items-center gap-4 text-white">
-            <span className="text-secondary w-24">SOCIAL:</span>
-            <div className="flex gap-4">
-              <a href="#" className="hover:text-primary transition-colors">TWITTER</a>
-              <a href="#" className="hover:text-primary transition-colors">GITHUB</a>
-              <a href="#" className="hover:text-primary transition-colors">LINKEDIN</a>
-            </div>
+            <span className="text-secondary w-24">PHONE:</span>
+            <span className="text-white">+91 8105825414</span>
+          </div>
+          <div className="flex items-center gap-4 text-white">
+            <span className="text-secondary w-24">GITHUB:</span>
+            <a href="https://github.com/KishanShetty" className="hover:text-primary transition-colors">KishanShetty</a>
           </div>
         </div>
       </div>

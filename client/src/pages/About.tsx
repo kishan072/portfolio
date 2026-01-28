@@ -14,29 +14,26 @@ export default function About() {
           
           <div className="prose prose-invert prose-lg">
             <p className="text-xl text-white font-light leading-relaxed">
-              I'm a <span className="text-primary font-bold">Full Stack Developer</span> obsessed with creating 
-              digital experiences that feel alive. I don't just write code; I craft atmospheres.
+              I'm a <span className="text-primary font-bold">Computer Science & Engineering Student</span> specializing in AI and Machine Learning at MIT Mysore. I blend technical foundations with practical problem-solving.
             </p>
             <p className="font-mono text-sm text-muted-foreground border-l border-primary/30 pl-4">
-              // CURRENT STATUS: OPEN TO WORK<br/>
-              // LOCATION: CYBERSPACE<br/>
-              // LEVEL: 24
+              // STATUS: SPECIALIZING IN AIML<br/>
+              // LOCATION: MANDYA, KARNATAKA<br/>
+              // GPA: 7.71 / 10.0
             </p>
             <p>
-              My journey started with a love for video games and evolved into a passion for 
-              web technologies. I blend technical precision with artistic chaos to build 
-              websites that stand out in a sea of uniformity.
+              Experienced in building Flutter apps and IoT systems, I am passionate about applying AIML concepts to real-world solutions. I thrive on creativity and knowledge to contribute to impactful software projects.
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 mt-8">
             <div className="p-6 border border-white/10 bg-white/5 backdrop-blur-sm rounded-lg hover:border-secondary/50 transition-colors group">
-              <h3 className="text-secondary font-mono text-sm mb-2 group-hover:neon-glow">Problem Solver</h3>
-              <p className="text-sm text-muted-foreground">Turning complex requirements into elegant solutions.</p>
+              <h3 className="text-secondary font-mono text-sm mb-2 group-hover:neon-glow">Fluent Languages</h3>
+              <p className="text-sm text-muted-foreground">English, Kannada, Hindi, Tulu (Fluent), Malayalam (Basic).</p>
             </div>
             <div className="p-6 border border-white/10 bg-white/5 backdrop-blur-sm rounded-lg hover:border-primary/50 transition-colors group">
-              <h3 className="text-primary font-mono text-sm mb-2 group-hover:neon-glow">Visual Thinker</h3>
-              <p className="text-sm text-muted-foreground">Design and code are two sides of the same coin.</p>
+              <h3 className="text-primary font-mono text-sm mb-2 group-hover:neon-glow">Interests</h3>
+              <p className="text-sm text-muted-foreground">Badminton, Cycling, Sports, Travelling, Driving.</p>
             </div>
           </div>
         </div>
