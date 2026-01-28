@@ -5,12 +5,12 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "EXP" },
-  { href: "/skills", label: "Skills" },
-  { href: "/education", label: "Edu" },
   { href: "/contact", label: "Contact" },
+  { href: "/education", label: "Edu" },
+  { href: "/skills", label: "Skills" },
+  { href: "/experience", label: "EXP" },
+  { href: "/about", label: "About" },
+  { href: "/", label: "Home" },
 ];
 
 export function Navigation() {
