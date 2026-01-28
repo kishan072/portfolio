@@ -28,7 +28,7 @@ export function Navigation() {
       </button>
 
       {/* Desktop Navigation */}
-      <nav className="fixed left-0 top-0 bottom-0 z-40 hidden md:flex flex-col justify-end items-start pl-8 pb-12 w-24 mix-blend-difference pointer-events-none">
+      <nav className="fixed left-0 top-0 bottom-0 z-40 hidden md:flex flex-col justify-center items-start pl-8 w-24 mix-blend-difference pointer-events-none">
         <div className="flex flex-col gap-8 pointer-events-auto">
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="group relative flex items-center">
