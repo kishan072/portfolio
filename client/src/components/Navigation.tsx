@@ -28,12 +28,12 @@ export function Navigation() {
       </button>
 
       {/* Desktop Navigation */}
-      <nav className="fixed left-0 top-0 bottom-0 z-40 hidden md:flex flex-col justify-end items-start pl-8 pb-12 w-24 mix-blend-difference pointer-events-none">
-        <div className="flex flex-col gap-8 pointer-events-auto">
+      <nav className="fixed left-0 right-0 bottom-0 z-40 hidden md:flex flex-row justify-center items-center pb-8 h-24 mix-blend-difference pointer-events-none">
+        <div className="flex flex-row gap-12 pointer-events-auto">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="group relative flex items-center">
+            <Link key={link.href} href={link.href} className="group relative flex flex-col items-center">
               <span className={cn(
-                "font-mono text-sm tracking-widest writing-vertical-rl transition-all duration-300",
+                "font-mono text-sm tracking-widest transition-all duration-300",
                 location === link.href ? "text-primary neon-glow font-bold" : "text-white/50 group-hover:text-white"
               )}>
                 {link.label}
@@ -41,7 +41,7 @@ export function Navigation() {
               {location === link.href && (
                 <motion.div 
                   layoutId="activeNav"
-                  className="absolute -left-4 w-1 h-full bg-primary shadow-[0_0_10px_#ff1ead]"
+                  className="absolute -bottom-4 h-1 w-full bg-primary shadow-[0_0_10px_#ff1ead]"
                 />
               )}
             </Link>

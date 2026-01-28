@@ -85,7 +85,7 @@ function App() {
         <CustomCursor />
         <RaveBackground />
         <Navigation />
-        <main className="md:pl-24">
+        <main className="w-full">
           <Router />
         </main>
         <Toaster />
