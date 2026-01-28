@@ -45,7 +45,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="relative pl-8 md:pl-24"
+              className="relative pl-8 md:pl-24 glass-card p-8 rounded-2xl group hover:border-primary/50 transition-all duration-500"
             >
               {/* Timeline Dot */}
               <div className="absolute left-[-4px] md:left-[28px] top-2 w-3 h-3 bg-background border border-primary rounded-full shadow-[0_0_10px_#ff1ead]" />

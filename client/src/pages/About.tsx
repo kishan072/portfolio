@@ -27,11 +27,11 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-2 gap-4 mt-8">
-            <div className="p-6 border border-white/10 bg-white/5 backdrop-blur-sm rounded-lg hover:border-secondary/50 transition-colors group">
+            <div className="p-6 glass-card rounded-lg hover:border-secondary/50 transition-all duration-500 group hover:-translate-y-1">
               <h3 className="text-secondary font-mono text-sm mb-2 group-hover:neon-glow">Fluent Languages</h3>
               <p className="text-sm text-muted-foreground">English, Kannada, Hindi, Tulu (Fluent), Malayalam (Basic).</p>
             </div>
-            <div className="p-6 border border-white/10 bg-white/5 backdrop-blur-sm rounded-lg hover:border-primary/50 transition-colors group">
+            <div className="p-6 glass-card rounded-lg hover:border-primary/50 transition-all duration-500 group hover:-translate-y-1">
               <h3 className="text-primary font-mono text-sm mb-2 group-hover:neon-glow">Interests</h3>
               <p className="text-sm text-muted-foreground">Badminton, Cycling, Sports, Travelling, Driving.</p>
             </div>

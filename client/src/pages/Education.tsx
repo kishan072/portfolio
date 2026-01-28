@@ -42,7 +42,7 @@ export default function Education() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="relative p-8 border border-white/10 bg-white/5 backdrop-blur-sm rounded-2xl hover:border-primary/30 transition-colors"
+              className="relative p-8 glass-card rounded-2xl hover:border-primary/50 transition-all duration-500 group"
             >
               <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 mb-4">
                 <h3 className="text-2xl font-display font-bold text-white group-hover:text-primary transition-colors">
