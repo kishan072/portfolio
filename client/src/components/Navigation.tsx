@@ -32,7 +32,7 @@ export function Navigation() {
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="group relative flex items-center">
               <span className={cn(
-                "font-mono text-sm tracking-widest writing-vertical-rl transform rotate-180 transition-all duration-300",
+                "font-mono text-sm tracking-widest writing-vertical-rl transition-all duration-300",
                 location === link.href ? "text-primary neon-glow font-bold" : "text-white/50 group-hover:text-white"
               )}>
                 {link.label}
