@@ -1,106 +1,177 @@
-import { Link, useLocation } from "wouter";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "EXP" },
-  { href: "/skills", label: "Skills" },
-  { href: "/education", label: "Edu" },
-  { href: "/contact", label: "Contact" },
-];
+import { motion, AnimatePresence } from "framer-motion";
+import { Download, Menu, X, Sparkles, Terminal } from "lucide-react";
 
 export function Navigation() {
-  const [location] = useLocation();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const { scrollYProgress } = useScroll();
+  const [activeSection, setActiveSection] = useState("hero");
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    // If we're at the very bottom (latest > 0.98), show the nav
-    // Or if the page is not scrollable (latest === 0 and we're not scrolling)
-    if (latest > 0.98) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  });
+  const navItems = [
+    { id: "hero", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "experience", label: "Experience" },
+    { id: "projects", label: "Projects" },
+    { id: "research", label: "Research" },
+    { id: "leadership", label: "Leadership" },
+    { id: "certifications", label: "Certificates" },
+    { id: "contact", label: "Contact" },
+  ];
 
-  // Handle non-scrollable pages
   useEffect(() => {
-    const checkScrollable = () => {
-      const isScrollable = document.documentElement.scrollHeight > window.innerHeight;
-      if (!isScrollable) {
-        setIsVisible(true);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+
+      const sections = navItems.map((item) => document.getElementById(item.id));
+      const scrollPosition = window.scrollY + 200;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i];
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveSection(navItems[i].id);
+          break;
+        }
       }
     };
-    
-    checkScrollable();
-    window.addEventListener('resize', checkScrollable);
-    return () => window.removeEventListener('resize', checkScrollable);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scrollToSection = (id: string) => {
+    setMobileMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      const offsetTop = element.offsetTop - 80;
+      window.scrollTo({
+        top: offsetTop,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
-    <>
-      {/* Mobile Menu Toggle */}
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-6 right-6 z-50 p-3 bg-black/50 backdrop-blur-md border border-white/10 rounded-full md:hidden text-white"
-      >
-        {isOpen ? <X /> : <Menu />}
-      </button>
+    <motion.header
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#030712]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-3"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        {/* Brand Logo */}
+        <button
+          onClick={() => scrollToSection("hero")}
+          className="group flex items-center gap-3 text-left focus:outline-none"
+        >
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 via-purple-500/20 to-pink-500/20 border border-white/20 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.3)] group-hover:scale-105 transition-transform duration-300">
+            <Terminal className="w-5 h-5 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" />
+          </div>
+          <div>
+            <span className="font-display font-bold text-lg text-white group-hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+              Kishan S Shetty
+              <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+            </span>
+            <span className="text-[10px] font-mono text-gray-400 tracking-wider block">
+              AI & ML ENGINEER
+            </span>
+          </div>
+        </button>
 
-      {/* Desktop Navigation */}
-      <motion.nav 
-        initial={{ y: 100, opacity: 0 }}
-        animate={{ 
-          y: isVisible ? 0 : 100, 
-          opacity: isVisible ? 1 : 0 
-        }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-        className="fixed left-0 right-0 bottom-0 z-40 hidden md:flex flex-row justify-center items-center pb-8 h-24 mix-blend-difference pointer-events-none"
-      >
-        <div className="flex flex-row gap-12 pointer-events-auto bg-black/20 backdrop-blur-sm px-8 py-4 rounded-full border border-white/5">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="group relative flex flex-col items-center">
-              <span className={cn(
-                "font-mono text-sm tracking-widest transition-all duration-300",
-                location === link.href ? "text-primary neon-glow font-bold" : "text-white/50 group-hover:text-white"
-              )}>
-                {link.label}
-              </span>
-              {location === link.href && (
-                <motion.div 
-                  layoutId="activeNav"
-                  className="absolute -bottom-4 h-1 w-full bg-primary shadow-[0_0_10px_#ff1ead]"
-                />
-              )}
-            </Link>
-          ))}
-        </div>
-      </motion.nav>
+        {/* Desktop Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-1 bg-white/[0.03] backdrop-blur-lg border border-white/10 p-1.5 rounded-full shadow-inner">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`relative px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-300 ${
+                  isActive
+                    ? "text-white font-semibold shadow-[0_0_15px_rgba(0,240,255,0.4)]"
+                    : "text-gray-400 hover:text-white hover:bg-white/5"
+                }`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="activePill"
+                    className="absolute inset-0 bg-gradient-to-r from-cyan-500/40 via-purple-500/40 to-pink-500/40 rounded-full border border-cyan-400/40 -z-10"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
 
-      {/* Mobile Navigation Overlay */}
-      <motion.div
-        initial={false}
-        animate={isOpen ? { x: "0%" } : { x: "100%" }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl md:hidden flex flex-col items-center justify-center gap-8 border-l border-white/10"
-      >
-        {links.map((link) => (
-          <Link 
-            key={link.href} 
-            href={link.href} 
-            className="text-4xl font-display font-bold uppercase text-white hover:text-primary transition-colors"
-            onClick={() => setIsOpen(false)}
+        {/* Action Button: Download Resume */}
+        <div className="hidden sm:flex items-center gap-3">
+          <a
+            href="https://github.com/kishan072"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative group overflow-hidden rounded-full p-[1px] focus:outline-none"
           >
-            {link.label}
-          </Link>
-        ))}
-      </motion.div>
-    </>
+            <span className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 rounded-full animate-spin" style={{ animationDuration: '6s' }} />
+            <span className="relative flex items-center gap-2 px-4 py-2 rounded-full bg-[#030712] text-xs font-semibold text-white group-hover:bg-transparent transition-colors duration-300">
+              <Download className="w-3.5 h-3.5 text-cyan-400 group-hover:animate-bounce" />
+              Resume
+            </span>
+          </a>
+        </div>
+
+        {/* Mobile Hamburger Toggle */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-[#030712]/95 border-b border-white/10 backdrop-blur-2xl px-4 py-6"
+          >
+            <div className="flex flex-col gap-2">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    activeSection === item.id
+                      ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
+                      : "text-gray-300 hover:bg-white/5"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+              <div className="pt-4 border-t border-white/10 mt-2">
+                <a
+                  href="https://github.com/kishan072"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold text-sm shadow-[0_0_20px_rgba(0,240,255,0.4)]"
+                >
+                  <Download className="w-4 h-4" />
+                  Download Resume
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

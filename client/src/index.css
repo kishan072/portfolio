@@ -1,110 +1,172 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Enhanced Rave Palette */
-  --background: 260 40% 2%;     /* Deep Space Black */
-  --foreground: 180 100% 97%;   /* Icy white */
-  
-  --primary: 320 100% 50%;      /* #ff007f - Hot Pink */
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 190 100% 50%;    /* #00f2ff - Electric Blue */
-  --secondary-foreground: 240 20% 4%;
-  
-  --accent: 140 100% 50%;       /* #00ff55 - Neon Green */
-  --accent-foreground: 240 20% 4%;
-  
-  --muted: 260 20% 10%;
-  --muted-foreground: 260 10% 70%;
-  
-  --card: 260 40% 4%;
-  --card-foreground: 180 100% 97%;
-  
-  --border: 260 40% 10%;
-  --input: 260 40% 8%;
-  --ring: 320 100% 50%;
+  /* Cyberpunk Aurora Theme Palette */
+  --background: 240 20% 3.5%;       /* Deep Obsidian Dark */
+  --foreground: 210 40% 98%;        /* Crisp Icy White */
 
-  /* Fonts */
+  --electric-blue: 190 100% 50%;    /* #00F0FF */
+  --neon-purple: 270 100% 60%;      /* #8A2BE2 */
+  --cyan: 180 100% 50%;             /* #00FFFF */
+  --emerald-green: 150 100% 50%;    /* #00FF88 */
+  --magenta: 320 100% 50%;          /* #FF007F */
+
+  --primary: 190 100% 50%;
+  --primary-foreground: 240 20% 4%;
+
+  --secondary: 270 100% 60%;
+  --secondary-foreground: 0 0% 100%;
+
+  --accent: 150 100% 50%;
+  --accent-foreground: 240 20% 4%;
+
+  --muted: 240 15% 12%;
+  --muted-foreground: 215 20% 65%;
+
+  --card: 240 18% 6%;
+  --card-foreground: 210 40% 98%;
+
+  --border: 240 15% 15%;
+  --input: 240 15% 12%;
+  --ring: 190 100% 50%;
+
+  /* Typography */
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
 
-  --radius: 0.75rem;
+  --radius: 1rem;
 }
 
 @layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-white;
+    @apply bg-background text-foreground overflow-x-hidden antialiased;
     font-family: var(--font-sans);
   }
-  
+
+  ::selection {
+    background-color: rgba(0, 240, 255, 0.3);
+    color: #a5f3fc;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply tracking-tight font-bold uppercase;
+    @apply tracking-tight font-bold;
   }
 }
 
 @layer utilities {
-  .text-stroke {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-    color: transparent;
-  }
-  
-  .text-stroke-primary {
-    -webkit-text-stroke: 1px hsl(var(--primary));
-    color: transparent;
+  .font-display {
+    font-family: var(--font-display);
   }
 
-  .neon-glow {
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.3);
+  .font-mono {
+    font-family: var(--font-mono);
   }
-  
-  .neon-box {
-    box-shadow: 0 0 15px hsl(var(--secondary) / 0.2), inset 0 0 15px hsl(var(--secondary) / 0.1);
-    @apply border border-secondary/20 backdrop-blur-md bg-secondary/5;
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500;
+  }
+
+  .text-gradient-aurora {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00F0FF] via-[#8A2BE2] to-[#FF007F];
+  }
+
+  .text-gradient-emerald {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00FF88] via-[#00FFFF] to-[#00F0FF];
   }
 
   .glass-card {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
   }
 
-  .glitch-hover {
-    @apply transition-all duration-300 hover:skew-x-2 hover:translate-x-1 active:skew-x-0 active:translate-x-0;
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/[0.07] hover:border-white/[0.2] hover:shadow-[0_12px_40px_0_rgba(0,240,255,0.15)] hover:-translate-y-1;
   }
 
-  .glow-text {
-    text-shadow: 0 0 8px hsl(var(--foreground) / 0.3);
+  .glass-border {
+    @apply border border-white/10 hover:border-cyan-500/40 transition-colors duration-300;
   }
 
-  .glitch-wrapper {
-    position: relative;
-    overflow: hidden;
+  .glow-cyan {
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
   }
-  
-  .cursor-glow {
-    position: fixed;
-    width: 300px;
-    height: 300px;
-    background: radial-gradient(circle, rgba(255,30,173,0.15) 0%, rgba(0,213,255,0.05) 30%, rgba(0,0,0,0) 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    mix-blend-mode: screen;
+
+  .glow-purple {
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.35);
   }
+
+  .glow-magenta {
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.35);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 12px rgba(138, 43, 226, 0.6);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+@keyframes aurora-wave {
+  0% { transform: translate(-10%, -10%) rotate(0deg); }
+  50% { transform: translate(10%, 10%) rotate(180deg); }
+  100% { transform: translate(-10%, -10%) rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+.animate-aurora {
+  animation: aurora-wave 25s linear infinite;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-background;
+  background: rgba(3, 7, 18, 0.95);
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted rounded-full border-2 border-background hover:bg-muted-foreground/50 transition-colors;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  border: 2px solid rgba(3, 7, 18, 0.95);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
 }
