@@ -158,7 +158,8 @@ export function Hero() {
             </button>
 
             <a
-              href="https://github.com/kishan072"
+              href="/Kishan_S_Shetty_Resume.pdf"
+              download="Kishan_S_Shetty_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-all duration-200 hover:border-cyan-400/50 flex items-center gap-2"

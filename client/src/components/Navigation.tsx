@@ -125,7 +125,8 @@ export function Navigation() {
         {/* Action Button: Download Resume */}
         <div className="hidden sm:flex items-center gap-3 shrink-0">
           <a
-            href="https://github.com/kishan072"
+            href="/Kishan_S_Shetty_Resume.pdf"
+            download="Kishan_S_Shetty_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="relative group overflow-hidden rounded-full p-[1px] focus:outline-none"
@@ -172,7 +173,8 @@ export function Navigation() {
               ))}
               <div className="pt-3 border-t border-white/10 mt-2">
                 <a
-                  href="https://github.com/kishan072"
+                  href="/Kishan_S_Shetty_Resume.pdf"
+                  download="Kishan_S_Shetty_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold text-xs shadow-[0_0_15px_rgba(0,240,255,0.4)]"
