@@ -3,7 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 function Particles({ isMobile }: { isMobile: boolean }) {
-  const count = isMobile ? 50 : 120;
+  const count = isMobile ? 40 : 100;
   const mesh = useRef<THREE.InstancedMesh>(null!);
   const dummy = useRef(new THREE.Object3D());
 
@@ -15,7 +15,7 @@ function Particles({ isMobile }: { isMobile: boolean }) {
         (Math.random() - 0.5) * 10,
       ],
       rotation: [Math.random() * Math.PI, Math.random() * Math.PI, 0],
-      speed: 0.002 + Math.random() * 0.005,
+      speed: 0.002 + Math.random() * 0.004,
       factor: 0.2 + Math.random() * 0.8,
     }))
   );
@@ -42,8 +42,8 @@ function Particles({ isMobile }: { isMobile: boolean }) {
     const t = state.clock.getElapsedTime();
     particles.current.forEach((particle, i) => {
       const { speed, factor } = particle;
-      particle.position[1] += Math.sin(t * speed + factor) * 0.01;
-      particle.position[0] += Math.cos(t * speed + factor) * 0.008;
+      particle.position[1] += Math.sin(t * speed + factor) * 0.008;
+      particle.position[0] += Math.cos(t * speed + factor) * 0.006;
 
       dummy.current.position.set(
         particle.position[0],
@@ -51,11 +51,11 @@ function Particles({ isMobile }: { isMobile: boolean }) {
         particle.position[2]
       );
       dummy.current.rotation.set(
-        t * speed * 0.5,
-        t * speed * 0.8,
+        t * speed * 0.4,
+        t * speed * 0.6,
         0
       );
-      const scale = 0.04 + Math.sin(t * factor + i) * 0.02;
+      const scale = 0.035 + Math.sin(t * factor + i) * 0.015;
       dummy.current.scale.set(scale, scale, scale);
       dummy.current.updateMatrix();
       mesh.current.setMatrixAt(i, dummy.current.matrix);
@@ -65,8 +65,8 @@ function Particles({ isMobile }: { isMobile: boolean }) {
 
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, count]}>
-      <sphereGeometry args={[1, 16, 16]} />
-      <meshBasicMaterial transparent opacity={0.6} blending={THREE.AdditiveBlending} />
+      <sphereGeometry args={[1, 12, 12]} />
+      <meshBasicMaterial transparent opacity={0.5} blending={THREE.AdditiveBlending} />
     </instancedMesh>
   );
 }
@@ -94,7 +94,6 @@ export function RaveBackground() {
     };
   }, []);
 
-  // Smooth lerp mouse coordinates for 60fps parallax
   useEffect(() => {
     let animId: number;
     const loop = () => {
@@ -110,67 +109,64 @@ export function RaveBackground() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#030712]">
-      {/* Background Layer - Slow Parallax */}
+      {/* Background Layer - Parallax Aurora Blobs */}
       <div
-        className="absolute inset-0 transition-transform duration-75 ease-out"
+        className="absolute inset-0 pointer-events-none transition-transform duration-75 ease-out"
         style={{
-          transform: `translate3d(${mouse.x * -10}px, ${mouse.y * -10}px, 0)`,
+          transform: `translate3d(${mouse.x * -8}px, ${mouse.y * -8}px, 0)`,
         }}
       >
-        {/* Cyberpunk Aurora Gradient Blobs */}
         <div
-          className="absolute -top-[20%] -left-[10%] w-[65vw] h-[65vw] rounded-full mix-blend-screen filter blur-[100px] opacity-40 animate-aurora"
+          className="absolute -top-[15%] -left-[10%] w-[60vw] h-[60vw] rounded-full mix-blend-screen filter blur-[100px] opacity-35 animate-aurora pointer-events-none"
           style={{
-            background: "radial-gradient(circle, rgba(0,240,255,0.8) 0%, rgba(138,43,226,0.3) 50%, rgba(0,0,0,0) 70%)",
+            background: "radial-gradient(circle, rgba(0,240,255,0.7) 0%, rgba(138,43,226,0.25) 50%, rgba(0,0,0,0) 70%)",
           }}
         />
         <div
-          className="absolute -bottom-[20%] -right-[10%] w-[70vw] h-[70vw] rounded-full mix-blend-screen filter blur-[120px] opacity-35 animate-aurora"
+          className="absolute -bottom-[15%] -right-[10%] w-[65vw] h-[65vw] rounded-full mix-blend-screen filter blur-[110px] opacity-30 animate-aurora pointer-events-none"
           style={{
             animationDelay: "-8s",
-            background: "radial-gradient(circle, rgba(255,0,127,0.8) 0%, rgba(0,255,136,0.3) 50%, rgba(0,0,0,0) 70%)",
-          }}
-        />
-        <div
-          className="absolute top-[35%] left-[25%] w-[50vw] h-[50vw] rounded-full mix-blend-screen filter blur-[90px] opacity-30 animate-pulse-slow"
-          style={{
-            background: "radial-gradient(circle, rgba(0,255,255,0.6) 0%, rgba(138,43,226,0.4) 60%, rgba(0,0,0,0) 80%)",
+            background: "radial-gradient(circle, rgba(255,0,127,0.7) 0%, rgba(0,255,136,0.25) 50%, rgba(0,0,0,0) 70%)",
           }}
         />
       </div>
 
-      {/* Midground Layer - Medium Parallax Grid Pattern */}
+      {/* Midground Grid Pattern */}
       <div
-        className="absolute inset-0 opacity-[0.12] bg-[linear-gradient(to_right,#00F0FF_1px,transparent_1px),linear-gradient(to_bottom,#00F0FF_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
+        className="absolute inset-0 pointer-events-none opacity-[0.08] bg-[linear-gradient(to_right,#00F0FF_1px,transparent_1px),linear-gradient(to_bottom,#00F0FF_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
         style={{
-          transform: `translate3d(${mouse.x * -20}px, ${mouse.y * -20}px, 0)`,
+          transform: `translate3d(${mouse.x * -15}px, ${mouse.y * -15}px, 0)`,
         }}
       />
 
-      {/* Interactive Cursor Radial Spotlight Light */}
+      {/* Interactive Cursor Radial Light */}
       <div
-        className="absolute w-[450px] h-[450px] rounded-full pointer-events-none transition-transform duration-75 ease-out mix-blend-screen filter blur-[50px] opacity-30"
+        className="absolute w-[400px] h-[400px] rounded-full pointer-events-none transition-transform duration-75 ease-out mix-blend-screen filter blur-[50px] opacity-25"
         style={{
-          left: `calc(50% + ${mouse.x * (window.innerWidth / 2.2)}px - 225px)`,
-          top: `calc(50% + ${mouse.y * (window.innerHeight / 2.2)}px - 225px)`,
-          background: "radial-gradient(circle, rgba(0,240,255,0.7) 0%, rgba(255,0,127,0.4) 40%, transparent 70%)",
+          left: `calc(50% + ${mouse.x * (window.innerWidth / 2.2)}px - 200px)`,
+          top: `calc(50% + ${mouse.y * (window.innerHeight / 2.2)}px - 200px)`,
+          background: "radial-gradient(circle, rgba(0,240,255,0.6) 0%, rgba(255,0,127,0.3) 40%, transparent 70%)",
         }}
       />
 
-      {/* Foreground Layer - Fast Parallax Three.js Particle Mesh */}
+      {/* Canvas Layer - Explicit pointer-events-none */}
       <div
-        className="absolute inset-0 z-10"
+        className="absolute inset-0 z-10 pointer-events-none"
         style={{
-          transform: `translate3d(${mouse.x * -35}px, ${mouse.y * -35}px, 0)`,
+          transform: `translate3d(${mouse.x * -25}px, ${mouse.y * -25}px, 0)`,
         }}
       >
-        <Canvas camera={{ position: [0, 0, 8], fov: 60 }} gl={{ alpha: true, antialias: false }}>
+        <Canvas
+          camera={{ position: [0, 0, 8], fov: 60 }}
+          gl={{ alpha: true, antialias: false }}
+          style={{ pointerEvents: "none" }}
+        >
           <Particles isMobile={isMobile} />
         </Canvas>
       </div>
 
-      {/* Cinematic Grain Overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.035] z-20 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat" />
+      {/* Grain Overlay */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03] z-20 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat" />
     </div>
   );
 }

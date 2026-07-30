@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -16,47 +16,49 @@ import { Navigation } from "@/components/Navigation";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
 
-function Router() {
+function MainPortfolioView() {
   const [location] = useLocation();
 
+  useEffect(() => {
+    // If route matches /about, /skills, /experience, /projects, /contact, auto-scroll to that section
+    const sectionId = location.replace("/", "");
+    if (sectionId) {
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 300);
+    }
+  }, [location]);
+
+  return <Home />;
+}
+
+function Router() {
   return (
-    <AnimatePresence mode="wait">
-      <Switch location={location} key={location}>
-        <Route path="/">
-          <PageWrapper>
-            <Home />
-          </PageWrapper>
-        </Route>
-        <Route>
-          <PageWrapper>
-            <NotFound />
-          </PageWrapper>
-        </Route>
-      </Switch>
-    </AnimatePresence>
+    <Switch>
+      <Route path="/" component={MainPortfolioView} />
+      <Route path="/about" component={MainPortfolioView} />
+      <Route path="/skills" component={MainPortfolioView} />
+      <Route path="/experience" component={MainPortfolioView} />
+      <Route path="/projects" component={MainPortfolioView} />
+      <Route path="/research" component={MainPortfolioView} />
+      <Route path="/leadership" component={MainPortfolioView} />
+      <Route path="/certifications" component={MainPortfolioView} />
+      <Route path="/education" component={MainPortfolioView} />
+      <Route path="/contact" component={MainPortfolioView} />
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
-function PageWrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="relative z-10 w-full"
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function App() {
+export default function App() {
   const [loading, setLoading] = useState(true);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="relative min-h-screen bg-background text-foreground font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+      <div className="relative min-h-screen bg-[#030712] text-foreground font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
         <AnimatePresence>
           {loading && <NeuralLoader onComplete={() => setLoading(false)} />}
         </AnimatePresence>
@@ -69,11 +71,9 @@ function App() {
         <main className="w-full relative z-10">
           <Router />
         </main>
-        
+
         <Toaster />
       </div>
     </QueryClientProvider>
   );
 }
-
-export default App;
