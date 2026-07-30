@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, ExternalLink, Sparkles, Bot, HeartPulse, Trash2, Smartphone, Users, Globe, X, ArrowUpRight } from "lucide-react";
+import { Github, ExternalLink, Sparkles, Bot, HeartPulse, Trash2, Smartphone, Users, Globe, X, ArrowUpRight, Clock } from "lucide-react";
 
 export interface Project {
   id: string;
@@ -10,8 +10,9 @@ export interface Project {
   description: string;
   longDescription: string;
   tech: string[];
-  github: string;
+  github?: string;
   demo?: string;
+  isComingSoon?: boolean;
   icon: React.ReactNode;
   gradient: string;
   highlights: string[];
@@ -30,7 +31,7 @@ export function ProjectsSection() {
       longDescription: "PeopleMeetAgent leverages Agentic AI framework with Google ADK, FastAPI, and Python to autonomously analyze user profiles, search suitable event venues, orchestrate notifications, and handle schedule negotiation between attendees without manual intervention.",
       tech: ["Agentic AI", "Google ADK", "Python", "FastAPI"],
       github: "https://github.com/kishan072",
-      demo: "https://kishanshetty.vercel.app/",
+      isComingSoon: true,
       icon: <Bot className="w-6 h-6 text-cyan-400" />,
       gradient: "from-cyan-500 via-blue-600 to-purple-600",
       highlights: [
@@ -48,7 +49,7 @@ export function ProjectsSection() {
       longDescription: "Integrated with Gemini 2.5 Flash and Streamlit, this chatbot provides real-time voice and text responses to rural and regional communities in native languages including Kannada, Hindi, and Tulu (using Google Text-to-Speech gTTS integration).",
       tech: ["Gemini 2.5 Flash", "Streamlit", "gTTS", "Python"],
       github: "https://github.com/kishan072",
-      demo: "https://kishanshetty.vercel.app/",
+      isComingSoon: true,
       icon: <Globe className="w-6 h-6 text-emerald-400" />,
       gradient: "from-emerald-500 via-teal-600 to-cyan-600",
       highlights: [
@@ -66,6 +67,7 @@ export function ProjectsSection() {
       longDescription: "DRS streamlines multi-tiered request submissions between students, faculty, and department heads. Built using Flutter with Firebase real-time data sync and local offline state persistence using Shared Preferences.",
       tech: ["Flutter", "Firebase", "Shared Preferences", "Dart"],
       github: "https://github.com/kishan072",
+      isComingSoon: true,
       icon: <Users className="w-6 h-6 text-purple-400" />,
       gradient: "from-purple-500 via-pink-600 to-red-600",
       highlights: [
@@ -83,6 +85,7 @@ export function ProjectsSection() {
       longDescription: "Designed with modern Flutter UI/UX components, this application helps users track daily income and expenditure, categorize purchases, set financial goals, and view interactive breakdown charts.",
       tech: ["Flutter", "Dart", "UI/UX", "Charts"],
       github: "https://github.com/kishan072",
+      isComingSoon: true,
       icon: <Smartphone className="w-6 h-6 text-pink-400" />,
       gradient: "from-pink-500 via-rose-600 to-orange-600",
       highlights: [
@@ -100,6 +103,7 @@ export function ProjectsSection() {
       longDescription: "Combines Arduino microcontroller, ESP-01 Wi-Fi module, and optical Pulse Sensor to capture real-time heart rate signals, calculate BPM, and transmit wireless telemetry updates to cloud dashboards for remote patient monitoring.",
       tech: ["Arduino", "ESP-01", "Pulse Sensor", "IoT"],
       github: "https://github.com/kishan072",
+      isComingSoon: true,
       icon: <HeartPulse className="w-6 h-6 text-red-400" />,
       gradient: "from-red-500 via-orange-600 to-amber-600",
       highlights: [
@@ -117,6 +121,7 @@ export function ProjectsSection() {
       longDescription: "Powered by TensorFlow and OpenCV, this system analyzes video feeds from cameras at disposal points to classify waste into biodegradable, non-biodegradable, and recyclable categories in real time.",
       tech: ["TensorFlow", "Computer Vision", "OpenCV", "Python"],
       github: "https://github.com/kishan072",
+      isComingSoon: true,
       icon: <Trash2 className="w-6 h-6 text-teal-400" />,
       gradient: "from-teal-500 via-emerald-600 to-green-600",
       highlights: [
@@ -148,12 +153,12 @@ export function ProjectsSection() {
         {projects.map((project, idx) => (
           <motion.div
             key={project.id}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: idx * 0.1 }}
-            whileHover={{ y: -8 }}
-            className="group relative rounded-3xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 transition-all duration-300 backdrop-blur-xl flex flex-col justify-between overflow-hidden shadow-2xl"
+            whileHover={{ y: -6 }}
+            className="group relative rounded-3xl bg-[#0b0f19] border border-white/10 hover:border-cyan-500/40 transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-2xl"
           >
             {/* Header Banner */}
             <div className={`h-2 w-full bg-gradient-to-r ${project.gradient}`} />
@@ -207,16 +212,18 @@ export function ProjectsSection() {
                   </button>
 
                   <div className="flex items-center gap-2">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
-                      title="GitHub Repository"
-                    >
-                      <Github className="w-4 h-4" />
-                    </a>
-                    {project.demo && (
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+                        title="GitHub Repository"
+                      >
+                        <Github className="w-4 h-4" />
+                      </a>
+                    )}
+                    {project.demo ? (
                       <a
                         href={project.demo}
                         target="_blank"
@@ -226,6 +233,11 @@ export function ProjectsSection() {
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
+                    ) : (
+                      <span className="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[10px] font-mono flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-purple-400" />
+                        Demo Coming Soon
+                      </span>
                     )}
                   </div>
                 </div>
@@ -308,16 +320,18 @@ export function ProjectsSection() {
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-6 border-t border-white/10">
-                <a
-                  href={selectedProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-xs transition-colors flex items-center gap-2"
-                >
-                  <Github className="w-4 h-4" />
-                  View GitHub Repository
-                </a>
-                {selectedProject.demo && (
+                {selectedProject.github && (
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-xs transition-colors flex items-center gap-2"
+                  >
+                    <Github className="w-4 h-4" />
+                    View GitHub Repository
+                  </a>
+                )}
+                {selectedProject.demo ? (
                   <a
                     href={selectedProject.demo}
                     target="_blank"
@@ -327,6 +341,11 @@ export function ProjectsSection() {
                     <ExternalLink className="w-4 h-4" />
                     Launch Live Demo
                   </a>
+                ) : (
+                  <span className="px-4 py-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs flex items-center gap-1.5">
+                    <Clock className="w-4 h-4 text-purple-400" />
+                    Demo Coming Soon
+                  </span>
                 )}
               </div>
             </motion.div>
