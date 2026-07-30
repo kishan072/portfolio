@@ -9,8 +9,6 @@ import {
   ExternalLink,
   ShieldCheck,
   GraduationCap,
-  MapPin,
-  Code2,
 } from "lucide-react";
 
 export function Hero() {
@@ -19,8 +17,8 @@ export function Hero() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const titles = [
-    "Agentic AI Developer",
     "AI & Machine Learning Engineer",
+    "Agentic AI Developer",
     "Flutter Developer",
     "Backend Developer",
     "Problem Solver",
@@ -202,9 +200,9 @@ export function Hero() {
             </a>
 
             <a
-              href="mailto:kishan.s.shetty072@gmail.com"
+              href="mailto:kishansshetty72@gmail.com"
               className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-pink-400 hover:border-pink-400/40 hover:bg-pink-500/10 transition-all"
-              title="Email"
+              title="Email Me (kishansshetty72@gmail.com)"
             >
               <Mail className="w-5 h-5" />
             </a>
@@ -232,7 +230,7 @@ export function Hero() {
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono">
                 <div className="bg-[#030712]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-cyan-400/40 text-cyan-300 flex items-center gap-1.5 shadow-lg">
                   <ShieldCheck className="w-4 h-4 text-cyan-400" />
-                  <span className="font-bold">VERIFIED ENGINEER</span>
+                  <span className="font-bold">AI & ML ENGINEER</span>
                 </div>
                 <div className="bg-[#030712]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-purple-400/40 text-purple-300 flex items-center gap-1.5 shadow-lg">
                   <GraduationCap className="w-4 h-4 text-purple-400" />

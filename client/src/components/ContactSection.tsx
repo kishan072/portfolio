@@ -164,7 +164,7 @@ export function ContactSection() {
 
             <div className="space-y-4 pt-4 border-t border-white/10 text-sm">
               <a
-                href="mailto:kishan.s.shetty072@gmail.com"
+                href="mailto:kishansshetty72@gmail.com"
                 className="flex items-center gap-3 text-gray-300 hover:text-cyan-400 transition-colors group p-3 rounded-xl hover:bg-white/5"
               >
                 <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
@@ -172,7 +172,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[10px] font-mono text-gray-400 block">EMAIL</span>
-                  <span className="font-semibold text-xs sm:text-sm">kishan.s.shetty072@gmail.com</span>
+                  <span className="font-semibold text-xs sm:text-sm">kishansshetty72@gmail.com</span>
                 </div>
               </a>
 
