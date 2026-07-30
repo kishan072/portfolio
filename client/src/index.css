@@ -77,82 +77,14 @@
     font-family: var(--font-mono);
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500;
-  }
-
-  .text-gradient-aurora {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00F0FF] via-[#8A2BE2] to-[#FF007F];
-  }
-
-  .text-gradient-emerald {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00FF88] via-[#00FFFF] to-[#00F0FF];
-  }
-
+  /* High performance card styles (no expensive backdrop-blur-xl on scroll) */
   .glass-card {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+    @apply bg-[#0b0f19]/90 border border-white/10 shadow-lg;
   }
 
   .glass-card-hover {
-    @apply glass-card transition-all duration-300 hover:bg-white/[0.07] hover:border-white/[0.2] hover:shadow-[0_12px_40px_0_rgba(0,240,255,0.15)] hover:-translate-y-1;
+    @apply glass-card transition-all duration-200 hover:bg-[#0f1424] hover:border-cyan-500/40 hover:shadow-[0_8px_30px_rgba(0,240,255,0.15)] hover:-translate-y-1;
   }
-
-  .glass-border {
-    @apply border border-white/10 hover:border-cyan-500/40 transition-colors duration-300;
-  }
-
-  .glow-cyan {
-    box-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
-  }
-
-  .glow-purple {
-    box-shadow: 0 0 25px rgba(138, 43, 226, 0.35);
-  }
-
-  .glow-magenta {
-    box-shadow: 0 0 25px rgba(255, 0, 127, 0.35);
-  }
-
-  .text-glow-cyan {
-    text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
-  }
-
-  .text-glow-purple {
-    text-shadow: 0 0 12px rgba(138, 43, 226, 0.6);
-  }
-
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-}
-
-/* Animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
-}
-
-@keyframes pulse-slow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.08); }
-}
-
-@keyframes aurora-wave {
-  0% { transform: translate(-10%, -10%) rotate(0deg); }
-  50% { transform: translate(10%, 10%) rotate(180deg); }
-  100% { transform: translate(-10%, -10%) rotate(360deg); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 8s ease-in-out infinite;
-}
-
-.animate-aurora {
-  animation: aurora-wave 25s linear infinite;
 }
 
 /* Custom Scrollbar */

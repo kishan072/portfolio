@@ -3,30 +3,23 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 function Particles({ isMobile }: { isMobile: boolean }) {
-  const count = isMobile ? 40 : 100;
+  const count = isMobile ? 35 : 70;
   const mesh = useRef<THREE.InstancedMesh>(null!);
   const dummy = useRef(new THREE.Object3D());
 
   const particles = useRef(
     Array.from({ length: count }, () => ({
       position: [
-        (Math.random() - 0.5) * 20,
-        (Math.random() - 0.5) * 20,
-        (Math.random() - 0.5) * 10,
+        (Math.random() - 0.5) * 18,
+        (Math.random() - 0.5) * 18,
+        (Math.random() - 0.5) * 8,
       ],
-      rotation: [Math.random() * Math.PI, Math.random() * Math.PI, 0],
-      speed: 0.002 + Math.random() * 0.004,
+      speed: 0.001 + Math.random() * 0.003,
       factor: 0.2 + Math.random() * 0.8,
     }))
   );
 
-  const colors = [
-    "#00F0FF", // Electric Blue
-    "#8A2BE2", // Neon Purple
-    "#00FFFF", // Cyan
-    "#00FF88", // Emerald Green
-    "#FF007F", // Magenta
-  ];
+  const colors = ["#00F0FF", "#8A2BE2", "#00FFFF", "#00FF88", "#FF007F"];
 
   useEffect(() => {
     if (!mesh.current) return;
@@ -42,20 +35,12 @@ function Particles({ isMobile }: { isMobile: boolean }) {
     const t = state.clock.getElapsedTime();
     particles.current.forEach((particle, i) => {
       const { speed, factor } = particle;
-      particle.position[1] += Math.sin(t * speed + factor) * 0.008;
-      particle.position[0] += Math.cos(t * speed + factor) * 0.006;
-
       dummy.current.position.set(
-        particle.position[0],
-        particle.position[1],
+        particle.position[0] + Math.sin(t * speed + factor) * 0.3,
+        particle.position[1] + Math.cos(t * speed + factor) * 0.3,
         particle.position[2]
       );
-      dummy.current.rotation.set(
-        t * speed * 0.4,
-        t * speed * 0.6,
-        0
-      );
-      const scale = 0.035 + Math.sin(t * factor + i) * 0.015;
+      const scale = 0.03 + Math.sin(t * factor + i) * 0.01;
       dummy.current.scale.set(scale, scale, scale);
       dummy.current.updateMatrix();
       mesh.current.setMatrixAt(i, dummy.current.matrix);
@@ -65,108 +50,72 @@ function Particles({ isMobile }: { isMobile: boolean }) {
 
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, count]}>
-      <sphereGeometry args={[1, 12, 12]} />
-      <meshBasicMaterial transparent opacity={0.5} blending={THREE.AdditiveBlending} />
+      <sphereGeometry args={[1, 8, 8]} />
+      <meshBasicMaterial transparent opacity={0.4} blending={THREE.AdditiveBlending} />
     </instancedMesh>
   );
 }
 
 export function RaveBackground() {
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const [targetMouse, setTargetMouse] = useState({ x: 0, y: 0 });
   const [isMobile, setIsMobile] = useState(false);
+  const bgRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
     window.addEventListener("resize", checkMobile);
 
+    // Direct DOM manipulation for mouse tracking - ZERO React re-renders!
     const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 2;
-      const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      setTargetMouse({ x, y });
+      if (!bgRef.current) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 15;
+      const y = (e.clientY / window.innerHeight - 0.5) * 15;
+      bgRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => {
       window.removeEventListener("resize", checkMobile);
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
-  useEffect(() => {
-    let animId: number;
-    const loop = () => {
-      setMouse((prev) => ({
-        x: prev.x + (targetMouse.x - prev.x) * 0.05,
-        y: prev.y + (targetMouse.y - prev.y) * 0.05,
-      }));
-      animId = requestAnimationFrame(loop);
-    };
-    loop();
-    return () => cancelAnimationFrame(animId);
-  }, [targetMouse]);
-
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#030712]">
-      {/* Background Layer - Parallax Aurora Blobs */}
+      {/* Aurora Gradient Blobs - GPU accelerated will-change */}
       <div
-        className="absolute inset-0 pointer-events-none transition-transform duration-75 ease-out"
-        style={{
-          transform: `translate3d(${mouse.x * -8}px, ${mouse.y * -8}px, 0)`,
-        }}
+        ref={bgRef}
+        className="absolute inset-0 pointer-events-none transition-transform duration-300 ease-out will-change-transform"
       >
         <div
-          className="absolute -top-[15%] -left-[10%] w-[60vw] h-[60vw] rounded-full mix-blend-screen filter blur-[100px] opacity-35 animate-aurora pointer-events-none"
+          className="absolute -top-[10%] -left-[10%] w-[55vw] h-[55vw] rounded-full opacity-25 filter blur-[60px] pointer-events-none will-change-transform"
           style={{
-            background: "radial-gradient(circle, rgba(0,240,255,0.7) 0%, rgba(138,43,226,0.25) 50%, rgba(0,0,0,0) 70%)",
+            background: "radial-gradient(circle, rgba(0,240,255,0.6) 0%, rgba(138,43,226,0.2) 50%, rgba(0,0,0,0) 70%)",
           }}
         />
         <div
-          className="absolute -bottom-[15%] -right-[10%] w-[65vw] h-[65vw] rounded-full mix-blend-screen filter blur-[110px] opacity-30 animate-aurora pointer-events-none"
+          className="absolute -bottom-[10%] -right-[10%] w-[60vw] h-[60vw] rounded-full opacity-20 filter blur-[70px] pointer-events-none will-change-transform"
           style={{
-            animationDelay: "-8s",
-            background: "radial-gradient(circle, rgba(255,0,127,0.7) 0%, rgba(0,255,136,0.25) 50%, rgba(0,0,0,0) 70%)",
+            background: "radial-gradient(circle, rgba(255,0,127,0.6) 0%, rgba(0,255,136,0.2) 50%, rgba(0,0,0,0) 70%)",
           }}
         />
       </div>
 
-      {/* Midground Grid Pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.08] bg-[linear-gradient(to_right,#00F0FF_1px,transparent_1px),linear-gradient(to_bottom,#00F0FF_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
-        style={{
-          transform: `translate3d(${mouse.x * -15}px, ${mouse.y * -15}px, 0)`,
-        }}
-      />
+      {/* Lightweight Grid Pattern */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.05] bg-[linear-gradient(to_right,#00F0FF_1px,transparent_1px),linear-gradient(to_bottom,#00F0FF_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
-      {/* Interactive Cursor Radial Light */}
-      <div
-        className="absolute w-[400px] h-[400px] rounded-full pointer-events-none transition-transform duration-75 ease-out mix-blend-screen filter blur-[50px] opacity-25"
-        style={{
-          left: `calc(50% + ${mouse.x * (window.innerWidth / 2.2)}px - 200px)`,
-          top: `calc(50% + ${mouse.y * (window.innerHeight / 2.2)}px - 200px)`,
-          background: "radial-gradient(circle, rgba(0,240,255,0.6) 0%, rgba(255,0,127,0.3) 40%, transparent 70%)",
-        }}
-      />
-
-      {/* Canvas Layer - Explicit pointer-events-none */}
-      <div
-        className="absolute inset-0 z-10 pointer-events-none"
-        style={{
-          transform: `translate3d(${mouse.x * -25}px, ${mouse.y * -25}px, 0)`,
-        }}
-      >
-        <Canvas
-          camera={{ position: [0, 0, 8], fov: 60 }}
-          gl={{ alpha: true, antialias: false }}
-          style={{ pointerEvents: "none" }}
-        >
-          <Particles isMobile={isMobile} />
-        </Canvas>
-      </div>
-
-      {/* Grain Overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] z-20 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')] bg-repeat" />
+      {/* Lightweight R3F Particle Canvas */}
+      {!isMobile && (
+        <div className="absolute inset-0 z-10 pointer-events-none">
+          <Canvas
+            camera={{ position: [0, 0, 8], fov: 60 }}
+            gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+            style={{ pointerEvents: "none" }}
+          >
+            <Particles isMobile={isMobile} />
+          </Canvas>
+        </div>
+      )}
     </div>
   );
 }

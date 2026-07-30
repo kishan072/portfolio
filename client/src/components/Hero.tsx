@@ -6,12 +6,11 @@ import {
   Mail,
   ArrowRight,
   Sparkles,
-  Bot,
-  Terminal,
-  Cpu,
   Brain,
-  Code2,
   ExternalLink,
+  ShieldCheck,
+  MapPin,
+  GraduationCap,
 } from "lucide-react";
 
 export function Hero() {
@@ -29,13 +28,13 @@ export function Hero() {
     "Software Developer",
   ];
 
-  // Typing effect logic
+  // Typing effect
   useEffect(() => {
     const currentFullTitle = titles[titleIndex];
-    let speed = isDeleting ? 40 : 80;
+    let speed = isDeleting ? 35 : 70;
 
     if (!isDeleting && typedTitle === currentFullTitle) {
-      speed = 2200; // Pause at end of word
+      speed = 2200;
     } else if (isDeleting && typedTitle === "") {
       setIsDeleting(false);
       setTitleIndex((prev) => (prev + 1) % titles.length);
@@ -60,18 +59,18 @@ export function Hero() {
   }, [typedTitle, titleIndex, isDeleting]);
 
   const floatingBadges = [
-    { name: "Python", icon: "🐍", color: "from-amber-400 to-yellow-600" },
-    { name: "FastAPI", icon: "⚡", color: "from-teal-400 to-emerald-600" },
-    { name: "Agentic AI", icon: "🤖", color: "from-cyan-400 to-blue-600" },
-    { name: "Flutter", icon: "📱", color: "from-sky-400 to-blue-500" },
-    { name: "Dart", icon: "🎯", color: "from-blue-400 to-indigo-600" },
-    { name: "Next.js", icon: "▲", color: "from-gray-200 to-gray-400" },
-    { name: "React", icon: "⚛️", color: "from-cyan-400 to-sky-500" },
-    { name: "TensorFlow", icon: "🧠", color: "from-orange-400 to-red-600" },
-    { name: "OpenCV", icon: "👁️", color: "from-green-400 to-teal-600" },
-    { name: "Firebase", icon: "🔥", color: "from-yellow-400 to-amber-600" },
-    { name: "Machine Learning", icon: "📊", color: "from-purple-400 to-pink-600" },
-    { name: "Tailwind CSS", icon: "🎨", color: "from-cyan-300 to-blue-500" },
+    { name: "Python", icon: "🐍" },
+    { name: "FastAPI", icon: "⚡" },
+    { name: "Agentic AI", icon: "🤖" },
+    { name: "Flutter", icon: "📱" },
+    { name: "Dart", icon: "🎯" },
+    { name: "Next.js", icon: "▲" },
+    { name: "React", icon: "⚛️" },
+    { name: "TensorFlow", icon: "🧠" },
+    { name: "OpenCV", icon: "👁️" },
+    { name: "Firebase", icon: "🔥" },
+    { name: "Machine Learning", icon: "📊" },
+    { name: "Tailwind CSS", icon: "🎨" },
   ];
 
   const expertiseItems = [
@@ -88,7 +87,8 @@ export function Hero() {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" });
+      const offsetTop = el.offsetTop - 80;
+      window.scrollTo({ top: offsetTop, behavior: "smooth" });
     }
   };
 
@@ -98,13 +98,13 @@ export function Hero() {
         
         {/* Left Main Content (Col 7) */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
           className="lg:col-span-7 space-y-8"
         >
           {/* Status Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-cyan-500/30 backdrop-blur-md shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400" />
@@ -132,12 +132,12 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Description */}
+          {/* Custom User Description */}
           <p className="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
-            Building intelligent AI systems, agentic workflows, scalable backend applications, and impactful software solutions that solve real-world problems.
+            AI & Machine Learning Engineer passionate about building intelligent systems, Agentic AI applications, scalable backend solutions, and modern mobile apps. Currently pursuing Computer Science (AI & ML) at MIT Mysore and actively exploring the future of AI-driven software development.
           </p>
 
-          {/* Expertise Chips */}
+          {/* Expertise Pills */}
           <div className="flex flex-wrap gap-2 pt-2">
             {expertiseItems.map((item, idx) => (
               <span
@@ -153,17 +153,17 @@ export function Hero() {
           <div className="flex flex-wrap gap-4 pt-4">
             <button
               onClick={() => scrollToSection("projects")}
-              className="group relative px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white font-semibold text-sm shadow-[0_0_30px_rgba(0,240,255,0.4)] hover:shadow-[0_0_45px_rgba(0,240,255,0.6)] transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-purple-600 to-pink-500 text-white font-semibold text-sm shadow-[0_0_25px_rgba(0,240,255,0.4)] hover:shadow-[0_0_35px_rgba(0,240,255,0.6)] transition-all duration-200 hover:scale-105 active:scale-95 flex items-center gap-2"
             >
               <span>View Projects</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4" />
             </button>
 
             <a
               href="https://github.com/kishan072"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-all duration-300 backdrop-blur-md hover:border-cyan-400/50 flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-all duration-200 hover:border-cyan-400/50 flex items-center gap-2"
             >
               <span>Download Resume</span>
               <ExternalLink className="w-4 h-4 text-cyan-400" />
@@ -171,7 +171,7 @@ export function Hero() {
 
             <button
               onClick={() => scrollToSection("contact")}
-              className="px-6 py-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-semibold text-sm hover:bg-cyan-500/20 transition-all duration-300 backdrop-blur-md flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-semibold text-sm hover:bg-cyan-500/20 transition-all duration-200 flex items-center gap-2"
             >
               <span>Contact Me</span>
             </button>
@@ -211,69 +211,85 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Floating Visual Card (Col 5) */}
+        {/* Right Column (Col 5) - Profile Photo Card + AI Agent Card */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="lg:col-span-5 relative"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="lg:col-span-5 space-y-6"
         >
-          {/* Main Floating Glass Hologram Card */}
-          <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/15 p-6 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6">
-            
-            {/* Card Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
-              <div className="flex items-center gap-3">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
+          {/* User Official Portrait Photo Card */}
+          <div className="relative rounded-3xl bg-[#0b0f19] border border-white/15 p-4 shadow-2xl overflow-hidden group">
+            <div className="relative aspect-[4/4.8] w-full rounded-2xl overflow-hidden border border-white/10">
+              <img
+                src="/kishan_shetty.jpg"
+                alt="Kishan S Shetty"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-transparent opacity-80" />
+
+              {/* Overlaid Badges */}
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono">
+                <div className="bg-[#030712]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-cyan-400/40 text-cyan-300 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                  <span className="font-bold">VERIFIED ENGINEER</span>
+                </div>
+                <div className="bg-[#030712]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-purple-400/40 text-purple-300 flex items-center gap-1.5">
+                  <GraduationCap className="w-4 h-4 text-purple-400" />
+                  <span>MIT MYSORE</span>
+                </div>
               </div>
-              <span className="text-xs font-mono text-cyan-400 flex items-center gap-1.5">
-                <Brain className="w-4 h-4 animate-pulse" />
+            </div>
+          </div>
+
+          {/* AI Agent Initializer Code Card */}
+          <div className="rounded-3xl bg-[#0b0f19] border border-white/15 p-5 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+              </div>
+              <span className="text-[11px] font-mono text-cyan-400 flex items-center gap-1.5 font-semibold">
+                <Brain className="w-3.5 h-3.5 animate-pulse text-cyan-400" />
                 AI AGENT ONLINE
               </span>
             </div>
 
-            {/* Neural Code Snippet Box */}
-            <div className="bg-[#030712]/80 rounded-xl p-4 font-mono text-xs text-gray-300 space-y-2 border border-white/10">
-              <div className="text-cyan-400 font-bold flex items-center justify-between">
+            <div className="bg-[#030712] rounded-xl p-4 font-mono text-[11px] text-gray-300 space-y-1.5 border border-white/10">
+              <div className="text-cyan-400 font-bold flex items-center justify-between pb-1 border-b border-white/5">
                 <span>// agent_initializer.py</span>
-                <span className="text-[10px] text-purple-400">Python 3.11</span>
+                <span className="text-[9px] text-purple-400 bg-purple-500/10 px-1.5 py-0.5 rounded">Python 3.11</span>
               </div>
-              <p className="text-purple-300">import <span className="text-pink-400">google.genai</span> as genai</p>
-              <p className="text-gray-400">class <span className="text-yellow-300">KishanAgent</span>:</p>
-              <p className="pl-4 text-emerald-400">def __init__(self):</p>
-              <p className="pl-8 text-cyan-300">self.skills = ["Agentic AI", "FastAPI", "Flutter"]</p>
-              <p className="pl-8 text-cyan-300">self.college = "MIT Mysore (CS AI & ML)"</p>
-              <p className="pl-8 text-cyan-300">self.role = "InnovateX Tech Coordinator"</p>
-              <p className="pl-4 text-emerald-400">def execute_mission(self):</p>
-              <p className="pl-8 text-pink-400">return "Build Next-Gen AI Solutions 🚀"</p>
+              <p className="text-purple-300"><span className="text-pink-400">import</span> google.genai <span className="text-pink-400">as</span> genai</p>
+              <p className="text-gray-300"><span className="text-yellow-300">class</span> <span className="text-white font-bold">KishanAgent</span>:</p>
+              <p className="pl-3 text-emerald-400"><span className="text-cyan-300">def</span> <span className="text-yellow-300">__init__</span>(self):</p>
+              <p className="pl-6 text-gray-300">self.skills = [<span className="text-cyan-300">"Agentic AI"</span>, <span className="text-cyan-300">"FastAPI"</span>, <span className="text-cyan-300">"Flutter"</span>]</p>
+              <p className="pl-6 text-gray-300">self.college = <span className="text-cyan-300">"MIT Mysore (CS AI & ML)"</span></p>
+              <p className="pl-6 text-gray-300">self.role = <span className="text-cyan-300">"InnovateX Tech Coordinator"</span></p>
+              <p className="pl-3 text-emerald-400"><span className="text-cyan-300">def</span> <span className="text-yellow-300">execute_mission</span>(self):</p>
+              <p className="pl-6 text-pink-400"><span className="text-purple-300">return</span> <span className="text-cyan-300">"Build Next-Gen AI Solutions 🚀"</span></p>
             </div>
 
             {/* Tech Badges Grid */}
             <div className="space-y-2">
-              <span className="text-xs font-mono text-gray-400 uppercase tracking-widest block">
-                Featured Tech Stack:
+              <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest block font-semibold">
+                FEATURED TECH STACK:
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {floatingBadges.map((badge, idx) => (
-                  <motion.div
+                  <div
                     key={idx}
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 flex items-center gap-1.5 text-xs text-gray-200 cursor-default"
+                    className="px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-1 text-[11px] text-gray-200 hover:border-cyan-400/40 transition-colors"
                   >
                     <span>{badge.icon}</span>
                     <span>{badge.name}</span>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
-
           </div>
 
-          {/* Decorative Floating Glowing Orbs */}
-          <div className="absolute -top-6 -right-6 w-32 h-32 bg-cyan-500/20 rounded-full filter blur-2xl animate-pulse pointer-events-none" />
-          <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-pink-500/20 rounded-full filter blur-2xl animate-pulse pointer-events-none" />
         </motion.div>
 
       </div>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Sparkles, Award, Rocket, Code2, Users, BookOpen, BrainCircuit } from "lucide-react";
+import { GraduationCap, Sparkles, Code2, Users, BookOpen, BrainCircuit, ShieldCheck, MapPin } from "lucide-react";
 
 export function AboutSection() {
   const highlights = [
@@ -50,16 +50,32 @@ export function AboutSection() {
           transition={{ duration: 0.6 }}
           className="lg:col-span-6 space-y-6"
         >
-          <div className="p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl space-y-6 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-cyan-500/10 to-transparent pointer-events-none" />
+          <div className="p-8 rounded-3xl bg-[#0b0f19] border border-white/10 space-y-6 shadow-2xl relative overflow-hidden">
+            <div className="flex items-center gap-4 pb-4 border-b border-white/10">
+              <div className="w-16 h-16 rounded-2xl overflow-hidden border border-cyan-400/40 shrink-0">
+                <img
+                  src="/kishan_shetty.jpg"
+                  alt="Kishan S Shetty"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white font-display">
+                  Kishan S Shetty
+                </h3>
+                <span className="text-xs font-mono text-cyan-400 block">
+                  AI & ML Engineer • MIT Mysore
+                </span>
+              </div>
+            </div>
 
-            <h3 className="text-2xl font-bold text-white font-display flex items-center gap-3">
-              <BookOpen className="w-6 h-6 text-cyan-400" />
+            <h4 className="text-lg font-bold text-white font-display flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-cyan-400" />
               Engineering The Future of Intelligence
-            </h3>
+            </h4>
 
             <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-              I am a **Computer Science Engineering (AI & ML)** student at **MIT Mysore**, driven by a deep fascination for artificial intelligence, agentic automation, and mobile technology.
+              AI & Machine Learning Engineer passionate about building intelligent systems, Agentic AI applications, scalable backend solutions, and modern mobile apps. Currently pursuing Computer Science (AI & ML) at MIT Mysore and actively exploring the future of AI-driven software development.
             </p>
 
             <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
@@ -69,11 +85,15 @@ export function AboutSection() {
             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10 text-xs font-mono">
               <div className="bg-white/5 p-3 rounded-xl border border-white/5">
                 <span className="text-gray-400 block mb-1">LOCATION</span>
-                <span className="text-cyan-300 font-semibold">Mysore, Karnataka, India</span>
+                <span className="text-cyan-300 font-semibold flex items-center gap-1">
+                  <MapPin className="w-3 h-3 text-cyan-400" /> Mysore, India
+                </span>
               </div>
               <div className="bg-white/5 p-3 rounded-xl border border-white/5">
                 <span className="text-gray-400 block mb-1">INSTITUTION</span>
-                <span className="text-purple-300 font-semibold">MIT Mysore</span>
+                <span className="text-purple-300 font-semibold flex items-center gap-1">
+                  <GraduationCap className="w-3 h-3 text-purple-400" /> MIT Mysore
+                </span>
               </div>
             </div>
           </div>
@@ -91,7 +111,7 @@ export function AboutSection() {
             <motion.div
               key={idx}
               whileHover={{ y: -5, scale: 1.02 }}
-              className="p-6 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-cyan-500/40 transition-all duration-300 backdrop-blur-xl group"
+              className="p-6 rounded-2xl bg-[#0b0f19] border border-white/10 hover:border-cyan-500/40 transition-all duration-200 group shadow-lg"
             >
               <div className="p-3 rounded-xl bg-white/5 border border-white/10 w-fit mb-4 group-hover:scale-110 transition-transform">
                 {item.icon}
